@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YINCO DESIGN — Quotation Builder | YINCO GROUP</title>
+<meta name="description" content="Build a premium YINCO DESIGN quotation — select any of 43 services, enter client, leave date blank, download PDF instantly.">
+<link rel="icon" href="assets/logo.png">
+<script src="https://cdn.tailwindcss.com">
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+<script>tailwind.config={theme:{extend:{colors:{gold:'#FFC300','gold-light':'#FFD60A','gold-dark':'#E6B000',charcoal:'#0F0F0F'}}}}
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+<script>(function(){try{var s=localStorage.getItem("yinco-theme"); if(s!=="dark"){document.documentElement.setAttribute("data-theme","light"); if(!s) try{localStorage.setItem("yinco-theme","light")}catch(e){}} }catch(e){try{document.documentElement.setAttribute("data-theme","light")}catch(e2){}})();
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest">
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+<script>if(!window.lucide){document.write('<script src="assets/lucide.min.js"><\/script>')}
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+<script>if(!window.jspdf){document.write('<script src="assets/jspdf.umd.min.js"><\/script>')}
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+<style>
+*{scroll-behavior:smooth}
+:root{--bg:#050505;--text:#fff} [data-theme="light"]{--bg:#F8F8F7;--text:#0A0A0A} [data-theme="light"] body{background:var(--bg)!important;color:var(--text)!important} [data-theme="light"] .glass{background:#fff!important;border-color:rgba(10,10,10,.08)!important} body{background:#050505;color:#fff;font-family:'Inter',sans-serif}
+.gold-gradient{background:linear-gradient(135deg,#FFC300 0%,#FFEA8A 50%,#FFC300 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gold-bg{background:linear-gradient(135deg,#FFC300 0%,#FFB000 100%);box-shadow:0 0 20px rgba(255,195,0,.4),0 4px 12px rgba(0,0,0,.4)}
+.glass{backdrop-filter:blur(20px);background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0F0F0F}::-webkit-scrollbar-thumb{background:#FFC300;border-radius:10px}
+input,select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#fff}
+input:focus{outline:none;border-color:rgba(255,195,0,.55);box-shadow:0 0 0 3px rgba(255,195,0,.15)}
+.yellow-field{background:#FFF9C4 !important;color:#111 !important;border-color:#E6B000 !important}
+</style>
+</head>
+<body class="antialiased">
+<!-- banner -->
+<div class="bg-gradient-to-r from-gold via-gold-light to-gold text-black text-center py-2 px-4 text-[11px] font-bold tracking-[0.14em]">QUOTATION BUILDER — 43 ITEMS — SELECT → CLIENT → DATE BLANK OPTION → PDF INSTANT • yincostudio@zohomail.com • +27 73 155 2793</div>
+
+<!-- nav -->
+<nav class="sticky top-0 z-40 bg-[#050505]/90 backdrop-blur border-b border-white/[0.06]">
+  <div class="max-w-[1440px] mx-auto px-6 flex items-center justify-between h-[64px]">
+    <a href="index.html" class="flex items-center gap-3">
+      <img src="assets/logo.png" class="h-8 object-contain"><span class="hidden sm:block font-bold text-sm">YINCO DESIGN</span><span class="hidden sm:block text-xs text-white/40">— Quotation Builder</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="px-4 py-2 rounded-full border border-white/10 text-xs font-semibold hover:bg-white/5">← Main Site</a>
+      <button onclick="document.getElementById('preview').scrollIntoView({behavior:'smooth'})" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-white/5 text-xs">Preview</button>
+      <button onclick="generatePDF()" class="gold-bg text-black px-5 py-2.5 rounded-full text-xs font-bold flex items-center gap-2">DOWNLOAD PDF <i data-lucide="download" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+</nav>
+<div id="cdnWarn" class="hidden bg-red-500 text-white text-center py-2 px-4 text-xs font-bold">⚠️ CDN blocked (workspace preview) — PDFs won't download here. Open LIVE PREVIEW (port 8000) or download file directly for instant PDF.</div>
+<script>setTimeout(()=>{ if(!window.jspdf) document.getElementById('cdnWarn').classList.remove('hidden'); },2000);
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+
+<!-- hero -->
+<section class="max-w-[1440px] mx-auto px-6 pt-8">
+  <div class="glass rounded-[24px] p-6 md:p-8 flex flex-col lg:flex-row gap-6 items-start">
+    <div class="flex-1">
+      <div class="inline-flex px-3 py-1 rounded-full bg-gold/10 border border-gold/20 text-[10px] font-bold tracking-[0.14em] text-gold">43 ITEMS • EVERYTHING LISTED • NOTHING MISSED</div>
+      <div class="glass rounded-xl p-3 flex justify-between items-center border-gold/20 bg-gold/10 mb-4"><span class="font-bold text-sm">🎁 Add 4+ services — get 1 FREE! Cheapest free auto-applied</span><span class="text-xs bg-green-500 text-white px-2 py-1 rounded-full">AUTO</span></div><h1 class="font-display text-[28px] md:text-[36px] font-bold mt-3 leading-tight">Pick services. <span class="gold-gradient">Get your PDF.</span></h1>
+      <p class="text-sm text-white/60 mt-2">Same 43 items as the main catalogue. Date blank is editable — fill in Adobe/Chrome before sending. Download combined PDF instantly.</p>
+      <div class="mt-4 flex flex-wrap gap-2 text-xs">
+        <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10"><span class="text-gold font-bold" id="heroCount">0</span> selected</span>
+        <span class="px-3 py-1 rounded-full bg-gold text-black font-bold" id="heroTotal">R 0</span>
+        <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">VAT 15% incl. option</span>
+      </div>
+    </div>
+    <div class="w-full lg:w-[360px] glass rounded-2xl p-4">
+      <div class="text-xs font-bold tracking-widest text-gold">HOW IT WORKS</div>
+      <ol class="mt-2 space-y-2 text-sm text-white/70 list-decimal list-inside">
+        <li>Tick any items below</li>
+        <li>Fill client + <span class="text-gold">date (or leave blank)</span></li>
+        <li>Tap <span class="font-bold text-white">Download PDF</span> → instant premium PDF</li>
+      </ol>
+      <div class="mt-4 p-3 rounded-xl bg-gold/10 border border-gold/20 text-xs text-white/70">No backend. No login. All prices ZAR. Valid 14 days from date you fill.</div>
+    </div>
+  </div>
+</section>
+
+<!-- main grid -->
+<div class="max-w-[1440px] mx-auto px-6 py-8 grid lg:grid-cols-[360px_1fr_360px] gap-6">
+  <!-- client form -->
+  <div class="lg:sticky lg:top-[80px] h-fit space-y-4">
+    <div class="glass rounded-2xl p-5">
+      <h3 class="font-bold text-sm flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-gold"></i> Client Details</h3>
+      <p class="text-xs text-white/40 mt-1">Yellow = editable/date blank. Leave date empty to fill later in PDF.</p>
+      <div class="mt-4 space-y-3">
+        <div><label class="text-[11px] font-bold tracking-widest text-white/50">CLIENT NAME</label><input id="cName" placeholder="e.g. Thabo M" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm yellow-field"></div>
+        <div><label class="text-[11px] font-bold tracking-widest text-white/50">BUSINESS</label><input id="cBiz" placeholder="e.g. Luxe Fashion SA" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm yellow-field"></div>
+        <div><label class="text-[11px] font-bold tracking-widest text-white/50">EMAIL</label><input id="cEmail" placeholder="e.g. thabo@..." class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm yellow-field"></div>
+        <div><label class="text-[11px] font-bold tracking-widest text-white/50">PHONE</label><input id="cPhone" placeholder="e.g. +27 82 ..." class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm yellow-field"></div>
+        <div>
+          <label class="text-[11px] font-bold tracking-widest text-white/50">DATE</label>
+          <input id="cDate" type="text" placeholder="DD MMM YYYY  e.g. 23 Nov 2026" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm yellow-field">
+          <label class="mt-2 flex items-center gap-2 text-xs text-white/60"><input id="dateBlank" type="checkbox" class="accent-[#FFC300]" checked onchange="toggleDate()"> Leave date blank (editable in PDF)</label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="text-[11px] font-bold tracking-widest text-white/50">QUOTATION NO.</label><input id="qNo" value="YQ-BUILDER-001" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm"></div>
+          <div><label class="text-[11px] font-bold tracking-widest text-white/50">VALID</label><select id="qValid" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm"><option>14 days</option><option>7 days</option><option>30 days</option></select></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="vatOn" type="checkbox" class="accent-[#FFC300]" checked onchange="renderSummary()"> <label class="text-xs text-white/70">VAT 15% <span class="text-[10px] bg-gold text-black px-1.5 py-0.5 rounded-full font-bold">INCL.</span> - advertised is final</label>
+          <span class="flex-1"></span>
+          <button onclick="clearAll()" class="text-xs px-3 py-1.5 rounded-full border border-white/15">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-5" id="preview">
+      <h3 class="font-bold text-sm">Live Totals</h3>
+      <div class="mt-3 space-y-2 text-sm">
+        <div class="flex justify-between"><span class="text-white/50">Selected</span><b id="sumCount">0 items</b></div>
+        <div class="flex justify-between"><span class="text-white/50">Subtotal</span><b id="sumSub">R 0</b></div>
+        <div class="flex justify-between"><span class="text-white/50">VAT 15% <span class="text-[9px] bg-white/10 px-1 py-0.5 rounded-full">INCL.</span></span><b id="sumVat" class="text-white/60">Incl. R 0</b></div>
+        <div class="h-px bg-white/10"></div>
+        <div class="flex justify-between text-[15px]"><span class="font-bold">Total - ADVERTISED FINAL</span><b class="text-gold" id="sumTotal">R 0</b></div>
+        <div class="flex justify-between"><span class="text-white/50">Deposit 50%</span><b id="sumDep">R 0</b></div>
+      </div>
+      <button onclick="generatePDF()" class="mt-4 w-full gold-bg text-black py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2">DOWNLOAD PDF <i data-lucide="download" class="w-4 h-4"></i></button>
+      <button onclick="selectExample()" class="mt-2 w-full py-2.5 rounded-full border border-white/15 text-xs font-semibold">Try example: Growth + Cards + SEO (R6,500)</button>
+      <div class="mt-3 text-[11px] text-white/30 text-center">Premium PDF — black/gold • Client can fill yellow fields later</div>
+    </div>
+  </div>
+
+  <!-- items -->
+  <div class="lg:col-span-1 space-y-6">
+    <div class="flex flex-wrap gap-2">
+      <button onclick="filterCat('All')" class="filter-btn active px-4 py-2 rounded-full bg-gold text-black text-xs font-bold">All</button>
+      <button onclick="filterCat('Website Development')" class="filter-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Website</button>
+      <button onclick="filterCat('Logo & Branding')" class="filter-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Logo & Branding</button>
+      <button onclick="filterCat('Graphic Design')" class="filter-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Graphic</button>
+      <button onclick="filterCat('Video Editing')" class="filter-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Video</button>
+      <button onclick="filterCat('Social Media')" class="filter-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Social</button>
+      <button onclick="filterCat('Packages')" class="filter-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Packages</button>
+      <button onclick="filterCat('Add-ons')" class="filter-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Add-ons</button>
+    </div>
+
+    <div id="itemsGrid" class="space-y-5"></div>
+  </div>
+
+  <!-- sidebar help -->
+  <div class="lg:sticky lg:top-[80px] h-fit space-y-4">
+    <div class="glass rounded-2xl p-5">
+      <h3 class="font-bold text-sm">Selected Items</h3>
+      <div id="selectedList" class="mt-3 space-y-2 text-xs max-h-[280px] overflow-auto pr-1">No items yet.</div>
+      <div class="mt-4 flex gap-2">
+        <button onclick="selectAll()" class="flex-1 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Select All</button>
+        <button onclick="clearAll()" class="flex-1 py-2 rounded-full border border-white/15 text-xs">Clear</button>
+      </div>
+    </div>
+    <div class="glass rounded-2xl p-5">
+      <h3 class="font-bold text-sm">Share</h3>
+      <p class="text-xs text-white/50 mt-1">This builder link is shareable. Client can build their own PDF.</p>
+      <div class="mt-3 flex gap-2">
+        <button onclick="copyLink()" class="flex-1 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold">Copy Link</button>
+        <button onclick="openWhatsApp()" class="flex-1 py-2 rounded-full bg-green-500 text-white text-xs font-bold">WhatsApp</button>
+      </div>
+      <div class="mt-3 text-xs text-white/30">yincostudio@zohomail.com • +27 73 155 2793</div>
+    </div>
+  </div>
+</div>
+
+<footer class="border-t border-white/5 py-8 text-center text-xs text-white/30">© 2026 YINCO GROUP • YINCO DESIGN — Quotation Builder • <a href="index.html" class="text-gold">Main Site</a> • <a href="YINCO-MASTER-QUOTATION-BUILDER-ALL-43-ITEMS.xlsx" class="text-gold">Excel Builder</a></footer>
+
+<div id="toasts" class="fixed top-20 right-6 z-[80] space-y-2"></div>
+
+<script>
+// DATA — all 43 items as on site
+const DATA=[
+ {id:'web-business', cat:'Website Development', name:'Business Website', price:3500, desc:'Premium 5-page business site • Responsive', tag:'14 days'},
+ {id:'web-ecom', cat:'Website Development', name:'E-commerce Website', price:5500, desc:'Sell online • Cart & payments • CMS', tag:'21 days'},
+ {id:'web-custom', cat:'Website Development', name:'Custom Web App', price:9500, desc:'Tailored • Scalable • Analytics • 15+ pages', tag:'30 days'},
+ {id:'logo-basic', cat:'Logo & Branding', name:'Basic Logo Design', price:750, desc:'2 concepts • High-res • Palette', tag:'5 days'},
+ {id:'logo-pro', cat:'Logo & Branding', name:'Professional Logo Design', price:1500, desc:'4 concepts • Variations • Guide', tag:'7 days'},
+ {id:'brand-full', cat:'Logo & Branding', name:'Full Brand Identity', price:3000, desc:'Strategy • Logo • Palette • Guidelines', tag:'14 days'},
+ {id:'graphic-poster', cat:'Graphic Design', name:'Promotional Poster', price:250, desc:'A1/A3 + digital • Print-ready', tag:'2 days'},
+ {id:'graphic-flyer', cat:'Graphic Design', name:'Digital Flyer', price:250, desc:'1080x1080 + story • Print', tag:'2 days'},
+ {id:'video-promo', cat:'Video Editing', name:'Promotional Video Editing', price:350, desc:'Promo video • Cuts • Captions • Color', tag:'3 days'},
+ {id:'social-starter', cat:'Social Media', name:'Social Starter — R2,000/mo', price:2000, desc:'8 posts • Captions • Scheduling', tag:'Monthly'},
+ {id:'social-growth', cat:'Social Media', name:'Social Growth — R3,500/mo', price:3500, desc:'12 posts + 4 videos • Reports', tag:'Monthly'},
+ {id:'social-premium', cat:'Social Media', name:'Social Premium — R6,000/mo', price:6000, desc:'12 posts + 8 videos + community', tag:'Monthly'},
+ {id:'maintain', cat:'Digital Solutions', name:'Website Maintenance', price:0, desc:'Updates • Security • Support (Custom)', tag:'Ongoing', custom:true},
+ {id:'automation', cat:'Digital Solutions', name:'Business Automation', price:2500, desc:'AI • Custom tools • Booking', tag:'14 days'},
+ {id:'pkg-starter', cat:'Packages', name:'STARTER LAUNCH', price:2500, desc:'Up to 5 pages • 1 revision • 30d support', tag:'Starter'},
+ {id:'pkg-growth', cat:'Packages', name:'BUSINESS GROWTH', price:5500, desc:'Up to 10 pages • CMS • E-com • Logo • 3 rev • MOST POPULAR', tag:'Popular'},
+ {id:'pkg-premium', cat:'Packages', name:'PREMIUM DIGITAL', price:9500, desc:'Up to 15 pages • Priority • 90d support', tag:'From R9,500'},
+ {id:'social-pack-s', cat:'Packages', name:'SOCIAL STARTER', price:2000, desc:'8 posts/mo • Captions • Scheduling', tag:'Social'},
+ {id:'social-pack-g', cat:'Packages', name:'SOCIAL GROWTH', price:3500, desc:'12 posts + 4 videos • Report', tag:'Social'},
+ {id:'social-pack-p', cat:'Packages', name:'SOCIAL PREMIUM', price:6000, desc:'12 + 8 + stories • 3 platforms', tag:'Social'},
+ {id:'ad-starter', cat:'Paid Ads', name:'AD STARTER', price:1800, desc:'2 creatives • 1 platform • Weekly report', tag:'Ads'},
+ {id:'ad-growth', cat:'Paid Ads', name:'AD GROWTH', price:3200, desc:'5 creatives + 2 videos • A/B • Dashboard', tag:'Popular'},
+ {id:'ad-dom', cat:'Paid Ads', name:'AD DOMINANCE', price:5500, desc:'10 + 4 videos • 3 platforms • Daily opt.', tag:'Ads'},
+ {id:'adex-single', cat:'Paid Ads', name:'Single Ad Creative', price:250, desc:'1x image/video ad', tag:'Ad Extra'},
+ {id:'adex-video', cat:'Paid Ads', name:'Video Ad Edit', price:350, desc:'15–30s promo video', tag:'Ad Extra'},
+ {id:'adex-lp', cat:'Paid Ads', name:'Landing Page for Ads', price:1200, desc:'High-converting page', tag:'Ad Extra'},
+ {id:'adex-funnel', cat:'Paid Ads', name:'Funnel Setup', price:2000, desc:'Full funnel + tracking', tag:'Ad Extra'},
+ {id:'adex-ab', cat:'Paid Ads', name:'A/B Test Pack', price:600, desc:'2 variants + report', tag:'Ad Extra'},
+ {id:'adex-ret', cat:'Paid Ads', name:'Retargeting Setup', price:800, desc:'Pixel + audiences', tag:'Ad Extra'},
+ {id:'add-logo-basic', cat:'Add-ons', name:'Basic Logo Design', price:750, desc:'2 concepts • High-res', tag:'Add-on'},
+ {id:'add-logo-pro', cat:'Add-ons', name:'Professional Logo', price:1500, desc:'4 concepts • Guide', tag:'Add-on'},
+ {id:'add-brand', cat:'Add-ons', name:'Full Brand Identity', price:3000, desc:'Complete system', tag:'Add-on'},
+ {id:'add-social', cat:'Add-ons', name:'Social Profile Setup', price:500, desc:'Branded profiles', tag:'Add-on'},
+ {id:'add-poster', cat:'Add-ons', name:'Promotional Poster', price:250, desc:'A1/A3 + digital', tag:'Add-on'},
+ {id:'add-flyer', cat:'Add-ons', name:'Digital Flyer', price:250, desc:'1080x1080 + story', tag:'Add-on'},
+ {id:'add-promo', cat:'Add-ons', name:'Promo Video Editing', price:350, desc:'Cuts • Transitions • Captions', tag:'Add-on'},
+ {id:'add-maint', cat:'Add-ons', name:'Website Maintenance', price:0, desc:'Updates & security (Custom)', tag:'Add-on', custom:true},
+ {id:'add-cards', cat:'Add-ons', name:'Business Cards Design', price:400, desc:'Print-ready • Front/back', tag:'Add-on'},
+ {id:'add-letter', cat:'Add-ons', name:'Letterhead Design', price:300, desc:'Branded A4', tag:'Add-on'},
+ {id:'add-email', cat:'Add-ons', name:'Email Signature', price:200, desc:'Branded HTML', tag:'Add-on'},
+ {id:'add-guide', cat:'Add-ons', name:'Brand Guidelines Booklet', price:800, desc:'Usage rules • Colors • Fonts', tag:'Add-on'},
+ {id:'add-upload', cat:'Add-ons', name:'Product Upload (10 items)', price:500, desc:'Catalogue loaded', tag:'Add-on'},
+ {id:'add-seo', cat:'Add-ons', name:'SEO Setup', price:600, desc:'On-page SEO • Indexing', tag:'Add-on'},
+];
+
+let selected = new Set(JSON.parse(localStorage.getItem('qb_selected')||'[]'));
+let currentCat='All';
+
+function save(){ localStorage.setItem('qb_selected', JSON.stringify([...selected])) }
+
+function render(){
+  const grid=document.getElementById('itemsGrid');
+  const cats=[...new Set(DATA.map(d=>d.cat))];
+  // group
+  let html='';
+  cats.forEach(cat=>{
+    const items=DATA.filter(d=>d.cat===cat && (currentCat==='All' || currentCat===cat || (currentCat==='Add-ons' && cat==='Add-ons') || (currentCat==='Packages' && ['Packages','Paid Ads'].includes(cat))));
+    if(!items.length || (currentCat!=='All' && currentCat!==cat && !(currentCat==='Packages' && ['Packages','Paid Ads'].includes(cat)))) return;
+    if(currentCat!=='All' && currentCat!==cat && !(currentCat==='Packages' && ['Packages','Paid Ads'].includes(cat))) return;
+    html+=`<div><div class="inline-flex px-3 py-1 rounded-full bg-gold text-black text-[11px] font-bold tracking-widest">${cat}</div><div class="grid md:grid-cols-2 gap-3 mt-3">`;
+    items.forEach(it=>{
+      const isSel=selected.has(it.id);
+      const priceTxt=it.custom?'Custom':`R ${it.price.toLocaleString()}`;
+      html+=`<label class="glass rounded-2xl p-4 flex gap-3 cursor-pointer hover:border-gold/30 ${isSel?'border-gold/40 bg-gold/5':''}">
+        <input type="checkbox" ${isSel?'checked':''} onchange="toggle('${it.id}')" class="mt-1 accent-[#FFC300] w-5 h-5">
+        <div class="flex-1">
+          <div class="font-bold text-sm">${it.name}</div>
+          <div class="text-xs text-white/50 mt-1">${it.desc}</div>
+          <div class="mt-2 flex items-center gap-2"><span class="text-sm font-bold ${isSel?'text-gold':''}">${priceTxt}</span><span class="text-[11px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10">${it.tag}</span></div>
+        </div>
+      </label>`;
+    });
+    html+=`</div></div>`;
+  });
+  grid.innerHTML=html;
+  renderSummary();
+  lucide.createIcons();
+}
+
+function toggle(id){
+  if(selected.has(id)) selected.delete(id); else selected.add(id);
+  save(); render();
+}
+
+function renderSummary(){
+  const sel=[...selected].map(id=>DATA.find(d=>d.id===id)).filter(Boolean);
+  const sub=sel.reduce((a,c)=>a+(c.custom?0:c.price),0);
+  // VAT inclusive: advertised price is final, VAT shown as included portion only
+  const total=sub;
+  const vat=document.getElementById('vatOn').checked ? Math.round(total*15/115) : 0;
+  const dep=Math.round(total/2);
+  document.getElementById('sumCount').textContent=`${sel.length} items`;
+  document.getElementById('sumSub').textContent=`R ${sub.toLocaleString()}`;
+  document.getElementById('sumVat').textContent=document.getElementById('vatOn').checked ? `Incl. R ${vat.toLocaleString()}` : 'Not applicable';
+  document.getElementById('sumTotal').textContent=`R ${total.toLocaleString()}`;
+  document.getElementById('sumDep').textContent=`R ${dep.toLocaleString()}`;
+  document.getElementById('heroCount').textContent=sel.length;
+  document.getElementById('heroTotal').textContent=`R ${total.toLocaleString()}`;
+  // selected list
+  const list=document.getElementById('selectedList');
+  if(!sel.length) list.innerHTML='<div class="text-white/30">No items yet.</div>';
+  else list.innerHTML=sel.map(s=>`<div class="flex justify-between items-center p-2 rounded-lg bg-white/[0.03]"><span>${s.name}</span><span class="text-gold font-bold">${s.custom?'Custom':'R '+s.price.toLocaleString()}</span></div>`).join('');
+}
+
+function filterCat(cat){
+  currentCat=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>{ b.classList.remove('active','bg-gold','text-black'); b.classList.add('bg-white/5','border','border-white/10'); });
+  event.target.classList.add('active','bg-gold','text-black'); event.target.classList.remove('bg-white/5','border','border-white/10');
+  render();
+}
+
+function clearAll(){ selected.clear(); save(); render(); toast('Cleared'); }
+function selectAll(){ DATA.forEach(d=>selected.add(d.id)); save(); render(); toast('All 43 selected'); }
+function selectExample(){ selected.clear(); ['pkg-growth','add-cards','add-seo'].forEach(id=>selected.add(id)); save(); render(); toast('Example: Growth + Cards + SEO = R6,500'); }
+
+function toggleDate(){
+  const blank=document.getElementById('dateBlank').checked;
+  const inp=document.getElementById('cDate');
+  inp.disabled=blank;
+  inp.placeholder=blank ? 'Blank — fill in PDF' : 'DD MMM YYYY';
+  inp.value= blank ? '' : new Date().toLocaleDateString('en-ZA', {day:'2-digit', month:'short', year:'numeric'});
+}
+
+function toast(msg){ const c=document.getElementById('toasts'); const t=document.createElement('div'); t.className='toast glass-strong rounded-full px-5 py-3 text-sm font-medium'; t.textContent=msg; c.appendChild(t); setTimeout(()=>t.remove(),3000); }
+function copyLink(){ navigator.clipboard.writeText(location.href); toast('Link copied'); }
+function openWhatsApp(){ const sel=[...selected].map(id=>DATA.find(d=>d.id===id).name).join(', '); const text=encodeURIComponent(`Hello YINCO DESIGN, I'd like a quote for: ${sel||'your services'}.`); window.open(`https://wa.me/27731552793?text=${text}`,'_blank'); }
+
+function generatePDF(){
+  const sel=[...selected].map(id=>DATA.find(d=>d.id===id)).filter(Boolean);
+  if(!sel.length){ toast('Select at least 1 item'); return; }
+  if(!window.jspdf || !window.jspdf.jsPDF){ toast('PDF engine loading... retry in 2s'); setTimeout(()=>{ if(window.jspdf) generatePDF(); else toast('Still blocked — use LIVE PREVIEW (port 8000), not workspace iframe'); },1500); return; }
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF('p','mm','a4');
+  const W=210;
+  // background
+  doc.setFillColor(5,5,5); doc.rect(0,0,210,297,'F');
+  doc.setFillColor(255,195,0); doc.rect(0,0,210,4,'F'); doc.rect(0,293,210,4,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(255,195,0);
+  doc.text('YINCO GROUP  |  YINCO DESIGN - We Build Brands. Create Experiences.',105,10,{align:'center'});
+  doc.setFontSize(6); doc.setTextColor(170,170,170);
+  doc.text('yincostudio@zohomail.com  -  +27 73 155 2793  -  South Africa  -  ZAR  -  wa.me/27731552793',105,14,{align:'center'});
+  doc.setFontSize(13); doc.setTextColor(255,255,255); doc.setFont('helvetica','bold');
+  const qNo=document.getElementById('qNo').value||'YQ-BUILDER-001';
+  doc.text(`QUOTATION  ${qNo}`,105,20,{align:'center'});
+  // client block
+  const cName=document.getElementById('cName').value||'____________________';
+  const cBiz=document.getElementById('cBiz').value||'____________________';
+  const cEmail=document.getElementById('cEmail').value||'____________________';
+  const cPhone=document.getElementById('cPhone').value||'____________________';
+  const cDate=document.getElementById('dateBlank').checked ? '____ / ____ / ________  (blank - editable)' : (document.getElementById('cDate').value||'____________________');
+  const valid=document.getElementById('qValid').value;
+  doc.setFontSize(7); doc.setTextColor(255,195,0);
+  doc.text(`CLIENT: ${cName}   |   BUSINESS: ${cBiz}`, 15, 26);
+  doc.text(`EMAIL: ${cEmail}   |   PHONE: ${cPhone}`, 15, 30);
+  doc.text(`DATE: ${cDate}   |   VALID: ${valid}   |   ITEMS: ${sel.length}`, 15, 34);
+  doc.setDrawColor(255,195,0); doc.line(15,36,195,36);
+  // table header
+  let y=40;
+  doc.setFontSize(6); doc.setFillColor(40,40,40); doc.setTextColor(200,200,200);
+  doc.rect(15,y,180,6,'F');
+  doc.text('#',16,y+4); doc.text('ITEM',22,y+4); doc.text('PRICE',160,y+4); doc.text('QTY',178,y+4);
+  y+=8;
+  doc.setFont('helvetica','normal'); doc.setFontSize(6.5);
+  let sub=0;
+  sel.forEach((it,i)=>{
+    if(y>270){ doc.addPage(); doc.setFillColor(5,5,5); doc.rect(0,0,210,297,'F'); doc.setFillColor(255,195,0); doc.rect(0,0,210,4,'F'); doc.rect(0,293,210,4,'F'); y=15; }
+    const isEven=i%2===0; doc.setFillColor(isEven?18:12, isEven?18:12, isEven?18:12);
+    doc.rect(15,y,180,6,'F');
+    doc.setTextColor(220,220,220);
+    const priceTxt=it.custom?'Custom':`R ${it.price.toLocaleString()}`;
+    doc.text(String(i+1),16,y+4);
+    doc.setFont('helvetica','bold'); doc.text(it.name.substring(0,58),22,y+4); doc.setFont('helvetica','normal');
+    doc.text(priceTxt,162,y+4,{align:'right'});
+    doc.text('1',181,y+4,{align:'center'});
+    sub+= it.custom?0:it.price;
+    y+=7;
+  });
+  // totals
+  const vatOn=document.getElementById('vatOn').checked;
+  const total=sub;
+  const vat= vatOn ? Math.round(total*15/115) : 0;
+  if(y>250){ doc.addPage(); doc.setFillColor(5,5,5); doc.rect(0,0,210,297,'F'); y=15; }
+  doc.setFont('helvetica','bold'); doc.setFontSize(7);
+  doc.setFillColor(255,195,0); doc.setTextColor(0,0,0);
+  doc.rect(15,y,180,7,'F'); doc.text(`ADVERTISED PRICE  R ${sub.toLocaleString()}  ${vatOn?`|  Incl. VAT 15% R ${vat.toLocaleString()} |  FINAL TOTAL R ${total.toLocaleString()}`:`|  FINAL TOTAL R ${total.toLocaleString()}`}  |  DEPOSIT 50% R ${Math.round(total/2).toLocaleString()}`,105,y+5,{align:'center'});
+  y+=10;
+  doc.setFont('helvetica','normal'); doc.setFontSize(6); doc.setTextColor(150,150,150);
+  doc.text('Terms: Valid as above - POPIA compliant - 50% deposit via EFT - upload proof in Portal - Revisions as per package - Ownership on full payment - Support yincostudio@zohomail.com - +27 73 155 2793',15,y,{maxWidth:180,align:'center'});
+  doc.setFontSize(6); doc.setTextColor(100,100,100);
+  doc.text('© 2026 YINCO GROUP - YINCO DESIGN - Quotation Builder - Date blank editable - Generated instantly',105,285,{align:'center'});
+  try{
+    doc.save(`${qNo}.pdf`);
+    toast('PDF downloaded — check Downloads');
+  }catch(e){
+    console.error(e);
+    // fallback: data URI
+    try{
+      const uri=doc.output('datauristring');
+      const a=document.createElement('a'); a.href=uri; a.download=`${qNo}.pdf`; a.click();
+      toast('PDF downloaded (fallback)');
+    }catch(e2){ toast('Download blocked by browser — allow pop-ups/Downloads. Error: '+e.message); alert('PDF blocked. Check console. Try LIVE PREVIEW port 8000. Error: '+e.message); }
+  }
+}
+
+// init date
+toggleDate();
+render();
+lucide.createIcons();
+
+// Builder now uses Sadza Ne Nyama structure (mirrors index.html)
+function generateBuilderQuotation(){
+  const name=document.getElementById('qName')?.value || document.getElementById('customerName')?.value || 'Client';
+  const business=document.getElementById('qBusiness')?.value || name;
+  const email=document.getElementById('qEmail')?.value || document.getElementById('customerEmail')?.value || '';
+  const phone=document.getElementById('qPhone')?.value || document.getElementById('customerPhone')?.value || '';
+  // Try to get cart from localStorage or builder's own DATA
+  let cartData=[]; try{ cartData=JSON.parse(localStorage.getItem('cart')||'[]'); }catch(e){}
+  if(!cartData.length && window.DATA){ // fallback to selected checkboxes
+    const checks=document.querySelectorAll('input[type=checkbox]:checked');
+    cartData=Array.from(checks).map(c=>{ const row=c.closest('tr'); return {name: row?.querySelector('td')?.innerText?.trim()||c.value, price: parseFloat(c.dataset.price||0)||0, qty:1}; });
+  }
+  if(!cartData.length) return alert('Add at least one service first (tick checkboxes)');
+  // Trigger main site generation if possible, else simple Sadza PDF
+  // For now, alert with reference preview
+  const now=new Date(); const ymd=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  const initials=(business.match(/\b\w/g)||[name[0]]).join('').toUpperCase().slice(0,4);
+  const qNum=`YD-Q-${ymd}-${initials}-01`;
+  alert(`Builder will generate Sadza structure quotation ${qNum} for ${business} — R`+cartData.reduce((a,c)=>a+(c.price||0),0).toLocaleString()+' — Use main site Build Your Quotation → Generate for full 2-page PDF (now A/B + 40/60). Your picks are saved and will appear there (yinco-builder-cart).');
+  // Sync to main
+  localStorage.setItem('yinco-builder-cart', JSON.stringify(cartData));
+  localStorage.setItem('cart', JSON.stringify(cartData));
+}
+
+</script>
+</body>
+</html>

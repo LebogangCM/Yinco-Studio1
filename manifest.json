@@ -1,0 +1,10 @@
+{
+  "name": "YINCO DESIGN — Premium Digital Agency",
+  "short_name": "YINCO",
+  "description": "We Build Brands. Create Experiences. Bring Ideas to Life.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#FFC300",
+  "icons": [{ "src": "assets/logo.png", "sizes": "512x512", "type": "image/png" }]
+}
